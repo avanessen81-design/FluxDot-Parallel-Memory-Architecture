@@ -8,8 +8,9 @@
 
 ---
 
-## 📄 Full Architectural Whitepaper
-👉 **[Download / View the Integrated Architecture Blueprint v1.0 (PDF)](FluxDot_Project_Trident_Blueprint_v1.0.pdf)** *(Update link name if your PDF filename differs)*
+## 📄 Full FluxDot Concept Dossiers (v5)
+* 👉 **[Download Concept Dossier v5 — English (PDF)](FluxDot_Concept_Dossier_EN-v5.pdf)**
+* 👉 **[Download Conceptdossier v5 — Nederlands (PDF)](FluxDot_Conceptdossier-v5.pdf)**
 
 ---
 
