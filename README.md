@@ -5,11 +5,8 @@ Author & System Architect: Arjan van Essen
 Status: Architectural Blueprint & 500 MHz RTL Proof-of-Concept (Questa Verified)
 Compatible Security Layer: Project Trident (RQSD-CD Protocol v1.0 — Benelux i-DEPOT 158618)
 
-📄 Full FluxDot Concept Dossiers (v5)
+* 👉 **[Download Combined FluxDot × Project Trident Blueprint — English (PDF)](./FluxDot_x_Project_Trident_Blueprint_EN.pdf)**
 
-• 👉 Download Concept Dossier v5 — English (PDF)
-• 👉 Download Conceptdossier v5 — Nederlands (PDF)
-• 👉 Download Combined FluxDot × Project Trident Blueprint — English (PDF)
 
 1. Executive Summary
 
