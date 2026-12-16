@@ -6,6 +6,16 @@ Status: Architectural Blueprint & 500 MHz RTL Proof-of-Concept (Questa Verified)
 Compatible Security Layer: Project Trident (RQSD-CD Protocol v1.0 — Benelux i-DEPOT 158618)
 
 * 👉 **[Download Combined FluxDot × Project Trident Blueprint — English (PDF)](./FluxDot_x_Project_Trident_Blueprint_EN.pdf)**
+* ---
+
+## 3. RTL Proof-of-Concept: 4-Lane Parallel Dot-Zipper (500 MHz Verified)
+
+![FluxDot Zipper Waveform](./fluxdot_zipper_waveform.png)
+
+To validate the zero-gap parallel readout mechanics in hardware, a synthesizable 4-lane **Barrel Shifter ("Dot-Zipper")** with hardware Flow Control (`[PAUSE]`) has been implemented and verified in **Questa Altera FPGA Edition (2025.3)** at a `500 MHz` (`2 ns` period) simulation clock with **0 errors and 0 warnings**:
+
+* **`fluxdot_zipper_4lane.vhd`:** Evaluates the 4-bit `active_mask` across 4 parallel 9-bit dot lanes (`Bit 8` = Active Flag, `Bits 7..0` = Payload Byte) and compresses active bytes contiguously into a 32-bit word (`zipped_data`) within a single clock cycle, skipping dormant (`0.0V`) dots.
+* **`tb_fluxdot_zipper.vhd`:** Self-contained 500 MHz testbench verifying single-cycle gap compression (`0x41424300` with `valid_bytes = 3`), instantaneous pipeline freezing when `pause_in = '1'` is asserted, and immediate resume (`0x11223300`) upon release.
 
 
 1. Executive Summary
