@@ -1,9 +1,9 @@
 # FluxDot (PulseMatrix) — Parallel Datadot Memory Architecture
 
-**Architectural Blueprint v1.1 | Zero-Migration Storage & Hardware-Native Security**
+**Architectural Blueprint v1.2 | Zero-Migration Storage & Hardware-Native Security**
 
 **Author & System Architect:** Arjan van Essen  
-**Status:** Architectural Blueprint & 500 MHz RTL Proof-of-Concept (Questa Verified)  
+**Status:** Architectural Blueprint & 500 MHz RTL Proof-of-Concept v2 (Questa Verified)  
 **Compatible Security Layer:** Project Trident (RQSD-CD Protocol v1.0 — Benelux i-DEPOT 158618)
 
 ---
@@ -30,20 +30,24 @@ Modern computing architectures face two fundamental bottlenecks:
 ## 2. Core Architectural Pillars
 
 * **1 Dot = 1 Byte (Analog Charge Precision):** Each datadot holds one of 256 discrete voltage levels (8 bits), scaling into Kilodots (KD) and Megadots (MD) without traditional file-system fragmentation.
-* **Selective Activation (Zero Migration):** Dots never physically move. Sleeping dots (`0.0V`) are selectively awakened on write, eliminating data migration, garbage collection, and cell wear.
-* **Parallel Multi-Lane Readout:** Organized across 8, 16, or 64 parallel lanes (firing up to 64 Bytes per clock cycle simultaneously) with a hardware `[PAUSE]` handshake for flow control.
-* **Native Trident Security Integration:** Connects directly via an 8-bit ADC bridge into Project Trident's parallel SHA3-256 XOR-matrix and 2-stage synchronized `FAST_OUTPUT_ENABLE_REGISTER` lockout gate.
+* **Selective Activation & Wear Protection (Zero Migration):** Dots never physically move. Sleeping dots (`0.0V`) are selectively awakened on write, while worn-out cells are permanently bypassed via a hardware `BAD_DOT` flag.
+* **Parallel Multi-Lane Readout:** Organized across 8, 16, or 64 parallel lanes (firing up to 64 Bytes per clock cycle simultaneously) with a hardware `[PAUSE]` handshake and braking buffer (`Skid-Buffer`) for zero-loss flow control.
+* **Native Trident Security Integration:** Connects directly via an 8-bit ADC bridge into Project Trident's parallel SHA3-256 XOR-matrix and 2-stage synchronized `FAST_OUTPUT_ENABLE_REGISTER` lockout gate, forwarding `overflow_err` faults straight into Trident's 3-step crash filter.
 
 ---
 
-## 3. RTL Proof-of-Concept: 4-Lane Parallel Dot-Zipper (500 MHz Verified)
+## 3. RTL Proof-of-Concept v2: 4-Lane Parallel Dot-Zipper (500 MHz Verified)
 
 ![FluxDot Zipper Waveform](./fluxdot_zipper_waveform.png)
 
-To validate the zero-gap parallel readout mechanics in hardware, a synthesizable 4-lane **Barrel Shifter ("Dot-Zipper")** with hardware Flow Control (`[PAUSE]`) has been implemented and verified in **Questa Altera FPGA Edition (2025.3)** at a `500 MHz` (`2 ns` period) simulation clock with **0 errors and 0 warnings**:
+To validate zero-gap parallel readout, cell-wear bypassing, and braking-distance flow control in hardware, a synthesizable 4-lane **Barrel Shifter ("Dot-Zipper" v2)** has been implemented and verified in **Questa Altera FPGA Edition (2025.3)** at a `500 MHz` (`2 ns` period) simulation clock with **0 errors and 0 warnings**:
 
-* **`fluxdot_zipper_4lane.vhd`:** Evaluates the 4-bit `active_mask` across 4 parallel 9-bit dot lanes (`Bit 8` = Active Flag, `Bits 7..0` = Payload Byte) and compresses active bytes contiguously into a 32-bit word (`zipped_data`) within a single clock cycle, skipping dormant (`0.0V`) dots.
-* **`tb_fluxdot_zipper.vhd`:** Self-contained 500 MHz testbench verifying single-cycle gap compression (`0x41424300` with `valid_bytes = 3`), instantaneous pipeline freezing when `pause_in = '1'` is asserted, and immediate resume (`0x11223300`) upon release.
+* **`fluxdot_zipper_4lane.vhd`:** Evaluates the 4-bit `effective_mask` across 4 parallel 10-bit dot lanes (`Bit 9` = `BAD_DOT` Wear Flag, `Bit 8` = `ACTIVE` Flag, `Bits 7..0` = Payload Byte). It strips out both dormant (`0.0V`) and worn-out (`BAD_DOT = '1'`) dots within a single clock cycle, catches braking-distance packets in an integrated **Skid-Buffer** (`skid_active`), and raises a hardware **`overflow_err`** crash flag if downstream backpressure persists.
+* **`tb_fluxdot_zipper.vhd`:** Self-contained 500 MHz testbench verifying:
+  1. **Gap & `BAD_DOT` Compression (`10 ns`):** Skips dormant Lane 1 (`0x0FF`) and worn-out Lane 2 (`BAD_DOT = '1'`, `0x3EE`), outputting contiguous active bytes `0x41420000` (`valid_bytes = 2`).
+  2. **Skid-Buffer Braking (`12 ns`):** Asserting `pause_in = '1'` safely catches incoming packet `0x11223300` inside the skid register (`skid_active = '1'`) without data loss.
+  3. **Instant Resume (`14 ns – 16 ns`):** Releasing `pause_in = '0'` drains the buffered packet (`0x11223300`, `valid_bytes = 3`) immediately.
+  4. **Overflow Crash Detection (`18 ns – 20 ns`):** Sustained `pause_in = '1'` under continuous data arrival triggers `overflow_err = '1'` at `20 ns` to alert the Project Trident Egress Gate.
 
 ---
 
