@@ -8,11 +8,13 @@
 
 ---
 
-## 📄 Full FluxDot Concept Dossiers (v5)
+## 📄 Full FluxDot Concept Dossiers & Integrated Blueprints
 
 * 👉 **[Download Concept Dossier v5 — English (PDF)](./FluxDot_Concept_Dossier_EN-v5.pdf)**
 * 👉 **[Download Conceptdossier v5 — Nederlands (PDF)](./FluxDot_Conceptdossier-v5.pdf)**
-* 👉 **[Download Combined FluxDot × Project Trident Blueprint — English (PDF)](./FluxDot_x_Project_Trident_Blueprint_EN.pdf)**
+* 👉 **[Download Combined FluxDot × Project Trident Blueprint — English (PDF)](./FluxDot_x_Project_Trident_Blueprint_EN-v2.pdf)**
+* 👉 **[Download Gecombineerde FluxDot × Project Trident Blauwdruk — Nederlands (PDF)](./FluxDot_x_Project_Trident_Blauwdruk-v2.pdf)**
+
 
 ---
 
