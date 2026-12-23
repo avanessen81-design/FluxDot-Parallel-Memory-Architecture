@@ -117,6 +117,15 @@ When the FluxDot matrix, parallel Dot-Zipper, and RQSD security layer replace tr
 
 ```
 
-## Licensing & Attribution
+## Licensing & Intellectual Property
 
-Published under the **Apache License 2.0**. When referencing or building upon this architectural blueprint, please maintain attribution to **Arjan van Essen** and, where applicable, the linked **Project Trident (i-DEPOT 158618)** security specification.
+All intellectual property rights, mathematical matrices, and hardware architecture designs regarding this project are officially registered and timestamped under Benelux **i-DEPOT number 158618**.
+
+This documentation, code, and prototype concept are published under the terms of the **PolyForm Noncommercial License 1.0.0**. You are permitted to review, evaluate, and test this project strictly for non-commercial purposes, provided that full attribution to the original author (**Arjan van Essen**) and the corresponding i-DEPOT registration number are maintained at all times. Commercial use, production deployment, or integration into profit-driven systems is strictly prohibited without a separate commercial license.
+
+### B2B Evaluation & Commercial Licensing
+
+The complete, production-ready **VHDL / Verilog IP-Core** (fully optimized for AMD Vivado and Altera Quartus Pro environments) is available for commercial licensing, hardware benchmarking, or implementation within vital infrastructures (Smart Grids, ICS/SCADA, Medical Robotics, Telecom Hubs).
+
+To request access to the secure source code repository or to open an evaluation environment under a non-disclosure agreement (NDA), please contact the developer directly via GitHub or your registered communication channel.
+
