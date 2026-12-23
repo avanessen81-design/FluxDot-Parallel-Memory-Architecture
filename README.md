@@ -64,38 +64,43 @@ To validate zero-gap parallel readout, cell-wear bypassing, braking-distance flo
 
  ---
 
-## 5. Cryo-Classical Hybrid Interface: The Spin-to-Voltage Bridge
+## 5. Cryo-Classical Hybrid Interface: The Spin-to-Voltage Bridge (Secured by RQSD)
 
-To connect room-temperature analog **FluxDots** (`1 Dot = 1 Byte`) with cryogenic single-electron **Silicon Quantum Dot Qubits** (`-273 °C`), the architecture utilizes a bidirectional **Spin-to-Voltage Bridge**. This pipeline minimizes thermal load entering the cryostat while preserving computed quantum results in non-volatile memory.
+To link room-temperature analog storage (`1 Dot = 1 Byte`) with cryogenic single-electron silicon qubits (`-273 °C`), the system uses a two-way **Spin-to-Voltage Bridge** guarded by the **Project Trident (RQSD)** defense engine.
 
-### Forward Path: FluxDot (Voltage) → Quantum Dot (Electron Spin)
-1. **Thermal Stripping (Dot-Zipper):** The parallel Barrel Shifter strips out all dormant (`0.0V`) and worn-out (`BAD_DOT`) nodes prior to transmission, ensuring control lines only fire for active data and minimizing heat dissipation inside the cryostat.
-2. **ADC & Bit-Splitter:** An 8-bit Analog-to-Digital Converter reads the active dot's charge (e.g., `0.70V` → decimal `178` → `10110010`) and splits it across 8 parallel control lines.
-3. **Cryogenic Attenuation:** Cryogenic attenuators step down classical voltage levels into precision microwave/ESR pulses suitable for single-electron manipulation.
-4. **Spin Injection:** Each pulse selectively rotates an individual trapped electron from ground state (`↓` = `0`) to excited state (`↑` = `1`), loading the quantum register for superposition and entanglement.
+### Forward Path: Storage → Quantum Compute
+1. **Thermal Filtering:** The parallel zipper removes dormant (`0.0V`) and worn cells before transfer, keeping cryostat heat minimal.
+2. **Conversion & Splitting:** An 8-bit ADC converts the active charge into 8 bits (`0.70V` → `10110010`) across separate lines.
+3. **Cryo-Attenuation & Spin Control:** Cryogenic attenuators scale pulses down to microwave levels, flipping trapped electrons from ground (`↓` = `0`) to excited (`↑` = `1`) states.
 
-### Return Path: Quantum Dot (Electron Spin) → FluxDot (Voltage)
-1. **Spin-to-Charge Readout:** Upon computation, Pauli Spin Blockade / Elzerman readout collapses the qubit state (`↑` escapes as `1`; `↓` remains trapped as `0`).
-2. **SET Amplification:** Adjacent **Single-Electron Transistors (SETs)** amplify single-electron tunneling events into robust classical digital signals.
-3. **Byte Collector:** An 8-bit shift register groups 8 resolved qubit bits back into a single unified Byte.
-4. **DAC & Selective Write:** A Digital-to-Analog Converter translates the Byte back into a discrete voltage level (e.g., `0.70V`) and injects it into a dormant FluxDot (`ACTIVE = '1'`), permanently storing the quantum result without continuous power.
+### Return Path: Quantum Compute → RQSD Gate → Storage
+1. **Spin Readout & Gain:** Spin-to-charge sensing collapses the qubit state, while single-electron transistors amplify the signal to classical logic levels.
+2. **Byte Assembly:** An 8-bit shift register packs 8 resolved bits back into one unified Byte.
+3. **RQSD Security Checkpoint:** Before touching storage, the Byte passes through Trident's parallel **SHA3-256 XOR-Matrix** for encryption and its **<1ns Egress Gate** (`High-Z` lockout) to block corrupted quantum noise or tampering.
+4. **Analog Write-Back:** A DAC converts the approved Byte into a discrete voltage (`0.70V`) and wakes a free storage dot (`ACTIVE = '1'`).
 
-### Bidirectional Data Flow
+### End-to-End Hybrid Pipeline
 
-```text
-[FLUXDOT MATRIX]     Active dot (0.70V) -> Dot-Zipper strips 0.0V gaps (minimal heat)
+```
+[FLUXDOT MATRIX]     Active dot (0.70V) -> Zipper strips 0.0V gaps (low heat)
                            |
                            v
-[ADC & BIT-SPLITTER] 0.70V -> 8 discrete bits (1 0 1 1 0 0 1 0) + Cryo-Attenuation
+[ADC & SPLITTER]     0.70V -> 8 bits (1 0 1 1 0 0 1 0) + Cryo-Attenuation
                            |
                            v
-[QUANTUM DOTS (8x)]  Electron spins aligned (↑ ↓ ↑ ↑ ↓ ↓ ↑ ↓) -> Quantum Compute
+[QUANTUM DOTS (8x)]  Electron spins aligned (↑ ↓ ↑ ↑ ↓ ↓ ↑ ↓) -> Compute
                            |
                            v
-[SPIN-TO-CHARGE]     Wave-function collapse + Single-Electron Transistor (SET) gain
+[READOUT & COLLECT]  Spin-to-Charge + SET gain -> 8 bits bundled into 1 Byte
                            |
                            v
-[BYTE COLLECTOR/DAC] 8 bits -> 1 Byte -> Analog voltage injected into free FluxDot
+[RQSD / TRIDENT]     SHA3-256 XOR encryption + <1ns High-Z gate (Checkpoint)
+                           |
+                           v
+[DAC & STORAGE]      Approved Byte -> 0.70V injected into free FluxDot
+
+```
+
 ```
 
 ## Licensing & Attribution
