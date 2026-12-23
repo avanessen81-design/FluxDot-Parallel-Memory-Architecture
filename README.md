@@ -58,7 +58,8 @@ To validate zero-gap parallel readout, cell-wear bypassing, braking-distance flo
 * **Drop-In Edge Modules:** M.2 NVMe / UFS form-factor modules with lightweight translation drivers for instant boot times and lower power draw.
 * **Neuromorphic & In-Memory AI:** Associative grid processing for AI weights directly in memory.
 * **Integrated Photonics (Optical Dots):** Future scaling from electrons to multi-wavelength light pulses (WDM) for near-zero thermal dissipation.
-
+** **Cryo-Classical Hybrid Computing (FluxDot × Quantum Dots):** Pairing room-temperature analog FluxDots (non-volatile, cloneable storage) with single-electron silicon **Quantum Dot Qubits** (spin-based compute). By using the parallel Dot-Zipper to strip out dormant `0.0V` dots before transmission, data feeds into cryogenic quantum processors with minimal thermal dissipation, while computed results are immediately captured back into free FluxDots upon wave-function collapse.
+ 
 ---
 
 ## Licensing & Attribution
