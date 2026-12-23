@@ -62,6 +62,42 @@ To validate zero-gap parallel readout, cell-wear bypassing, braking-distance flo
 
  ---
 
+ ---
+
+## 5. Cryo-Classical Hybrid Interface: The Spin-to-Voltage Bridge
+
+To connect room-temperature analog **FluxDots** (`1 Dot = 1 Byte`) with cryogenic single-electron **Silicon Quantum Dot Qubits** (`-273 °C`), the architecture utilizes a bidirectional **Spin-to-Voltage Bridge**. This pipeline minimizes thermal load entering the cryostat while preserving computed quantum results in non-volatile memory.
+
+### Forward Path: FluxDot (Voltage) → Quantum Dot (Electron Spin)
+1. **Thermal Stripping (Dot-Zipper):** The parallel Barrel Shifter strips out all dormant (`0.0V`) and worn-out (`BAD_DOT`) nodes prior to transmission, ensuring control lines only fire for active data and minimizing heat dissipation inside the cryostat.
+2. **ADC & Bit-Splitter:** An 8-bit Analog-to-Digital Converter reads the active dot's charge (e.g., `0.70V` → decimal `178` → `10110010`) and splits it across 8 parallel control lines.
+3. **Cryogenic Attenuation:** Cryogenic attenuators step down classical voltage levels into precision microwave/ESR pulses suitable for single-electron manipulation.
+4. **Spin Injection:** Each pulse selectively rotates an individual trapped electron from ground state (`↓` = `0`) to excited state (`↑` = `1`), loading the quantum register for superposition and entanglement.
+
+### Return Path: Quantum Dot (Electron Spin) → FluxDot (Voltage)
+1. **Spin-to-Charge Readout:** Upon computation, Pauli Spin Blockade / Elzerman readout collapses the qubit state (`↑` escapes as `1`; `↓` remains trapped as `0`).
+2. **SET Amplification:** Adjacent **Single-Electron Transistors (SETs)** amplify single-electron tunneling events into robust classical digital signals.
+3. **Byte Collector:** An 8-bit shift register groups 8 resolved qubit bits back into a single unified Byte.
+4. **DAC & Selective Write:** A Digital-to-Analog Converter translates the Byte back into a discrete voltage level (e.g., `0.70V`) and injects it into a dormant FluxDot (`ACTIVE = '1'`), permanently storing the quantum result without continuous power.
+
+### Bidirectional Data Flow
+
+```text
+[FLUXDOT MATRIX]     Active dot (0.70V) -> Dot-Zipper strips 0.0V gaps (minimal heat)
+                           |
+                           v
+[ADC & BIT-SPLITTER] 0.70V -> 8 discrete bits (1 0 1 1 0 0 1 0) + Cryo-Attenuation
+                           |
+                           v
+[QUANTUM DOTS (8x)]  Electron spins aligned (↑ ↓ ↑ ↑ ↓ ↓ ↑ ↓) -> Quantum Compute
+                           |
+                           v
+[SPIN-TO-CHARGE]     Wave-function collapse + Single-Electron Transistor (SET) gain
+                           |
+                           v
+[BYTE COLLECTOR/DAC] 8 bits -> 1 Byte -> Analog voltage injected into free FluxDot
+```
+
 ## Licensing & Attribution
 
 Published under the **Apache License 2.0**. When referencing or building upon this architectural blueprint, please maintain attribution to **Arjan van Essen** and, where applicable, the linked **Project Trident (i-DEPOT 158618)** security specification.
