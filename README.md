@@ -100,8 +100,6 @@ To link room-temperature analog storage (`1 Dot = 1 Byte`) with cryogenic single
 [DAC & STORAGE]      Approved Byte -> 0.70V injected into free FluxDot
 
 ```
-
-```
 ---
 
 ## 6. Full-System Evolution: Dataflow CPU, GPU & Stream-OS
@@ -116,6 +114,8 @@ When the FluxDot matrix, parallel Dot-Zipper, and RQSD security layer replace tr
 1. **Near-Term (0–2 Years):** FPGA/ASIC deployment of the parallel Dot-Zipper, Watchdog Timer, and Project Trident (`<1ns` Egress Gate) as drop-in NVMe/PCIe accelerator cards.
 2. **Mid-Term (3–7 Years):** High-density analog non-volatile memory arrays (`1 Dot = 1 Byte` via PCM/ReRAM) paired with direct-streaming GPU and AI inference engines.
 3. **Long-Term (10–15+ Years):** Native Stream-OS ecosystems and fiber-optic RQSD links connecting edge devices to cryogenic **Silicon Quantum Dot** compute clusters.
+
+```
 
 ## Licensing & Attribution
 
