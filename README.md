@@ -140,7 +140,6 @@ To deploy the FluxDot architecture on existing motherboards without waiting for 
                                 |
                                 v
 [PCIe 5.0 x4 / NVMe]   Standard host interface (~14 GB/s) with on-chip LBA LUT
-```
 
 ```
 ```
