@@ -62,8 +62,6 @@ To validate zero-gap parallel readout, cell-wear bypassing, braking-distance flo
 
  ---
 
- ---
-
 ## 5. Cryo-Classical Hybrid Interface: The Spin-to-Voltage Bridge (Secured by RQSD)
 
 To link room-temperature analog storage (`1 Dot = 1 Byte`) with cryogenic single-electron silicon qubits (`-273 °C`), the system uses a two-way **Spin-to-Voltage Bridge** guarded by the **Project Trident (RQSD)** defense engine.
@@ -81,7 +79,7 @@ To link room-temperature analog storage (`1 Dot = 1 Byte`) with cryogenic single
 
 ### End-to-End Hybrid Pipeline
 
-```
+ ---
 [FLUXDOT MATRIX]     Active dot (0.70V) -> Zipper strips 0.0V gaps (low heat)
                            |
                            v
@@ -99,8 +97,7 @@ To link room-temperature analog storage (`1 Dot = 1 Byte`) with cryogenic single
                            v
 [DAC & STORAGE]      Approved Byte -> 0.70V injected into free FluxDot
 
-```
----
+ ---
 
 ## 6. Full-System Evolution: Dataflow CPU, GPU & Stream-OS
 
@@ -141,8 +138,7 @@ To deploy the FluxDot architecture on existing motherboards without waiting for 
                                 v
 [PCIe 5.0 x4 / NVMe]   Standard host interface (~14 GB/s) with on-chip LBA LUT
 
-```
-```
+---
 
 ## Licensing & Intellectual Property
 
